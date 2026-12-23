@@ -15,10 +15,10 @@ Guardly is a comprehensive cybersecurity toolkit designed to help users monitor 
 
 ## ✨ Features
 
-### 🔍 Email Breach Checker
-- Check if your email has been compromised in known data breaches
-- Detailed information about each breach including affected data types
-- Actionable recommendations to secure your accounts
+### 🔍 Email Breach Checker (demo)
+- Previews a breach report using sample data; it does **not** look up your email yet
+- Shows breach details, affected data types and recommended actions
+- For a real check, use [Have I Been Pwned](https://haveibeenpwned.com/)
 
 ### 🔑 Password Tools
 - **Password Generator**: Create strong, unique passwords with customizable parameters
