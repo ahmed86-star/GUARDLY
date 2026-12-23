@@ -9,7 +9,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Mail, Search, Info } from "lucide-react";
+import { AlertTriangle, Mail, Search, Info } from "lucide-react";
 import BreachResults from "./BreachResults";
 
 interface BreachData {
@@ -53,41 +53,37 @@ const BreachChecker: React.FC<BreachCheckerProps> = ({ initialEmail = "" }) => {
     setIsChecking(true);
     setStatus("loading");
 
-    // Simulate API call to Have I Been Pwned
-    // In a real implementation, this would be an actual API call
+    // DEMO ONLY: no lookup happens and the email is never sent anywhere.
+    // Always show the same sample so nobody is told that they are safe.
     setTimeout(() => {
       try {
-        // Mock response - in a real app this would come from the API
-        const mockBreaches =
-          Math.random() > 0.5
-            ? [
-                {
-                  name: "Adobe",
-                  domain: "adobe.com",
-                  breachDate: "2013-10-04",
-                  description:
-                    "In October 2013, 153 million Adobe accounts were breached with each containing an internal ID, username, email, encrypted password and a password hint in plain text.",
-                  dataClasses: [
-                    "Email addresses",
-                    "Password hints",
-                    "Passwords",
-                    "Usernames",
-                  ],
-                  pwnCount: 153000000,
-                },
-                {
-                  name: "LinkedIn",
-                  domain: "linkedin.com",
-                  breachDate: "2012-05-05",
-                  description:
-                    "In May 2016, LinkedIn had 164 million email addresses and passwords exposed. Originally hacked in 2012, the data remained out of sight until being offered for sale on a dark market site 4 years later.",
-                  dataClasses: ["Email addresses", "Passwords"],
-                  pwnCount: 164000000,
-                },
-              ]
-            : [];
+        const sampleBreaches: BreachData[] = [
+          {
+            name: "Adobe",
+            domain: "adobe.com",
+            breachDate: "2013-10-04",
+            description:
+              "In October 2013, 153 million Adobe accounts were breached with each containing an internal ID, username, email, encrypted password and a password hint in plain text.",
+            dataClasses: [
+              "Email addresses",
+              "Password hints",
+              "Passwords",
+              "Usernames",
+            ],
+            pwnCount: 153000000,
+          },
+          {
+            name: "LinkedIn",
+            domain: "linkedin.com",
+            breachDate: "2012-05-05",
+            description:
+              "In May 2016, LinkedIn had 164 million email addresses and passwords exposed. Originally hacked in 2012, the data remained out of sight until being offered for sale on a dark market site 4 years later.",
+            dataClasses: ["Email addresses", "Passwords"],
+            pwnCount: 164000000,
+          },
+        ];
 
-        setBreaches(mockBreaches);
+        setBreaches(sampleBreaches);
         setStatus("success");
         setHasChecked(true);
       } catch (err) {
@@ -113,21 +109,37 @@ const BreachChecker: React.FC<BreachCheckerProps> = ({ initialEmail = "" }) => {
           <div className="flex items-center gap-2">
             <Mail className="h-6 w-6 text-blue-500" />
             <CardTitle className="text-2xl font-bold">
-              Email Breach Checker
+              Email Breach Checker (Demo)
             </CardTitle>
           </div>
           <CardDescription className="text-gray-600 dark:text-gray-400">
-            Check if your email has been involved in a data breach
+            Preview what a breach report looks like, using sample data
           </CardDescription>
         </CardHeader>
         <CardContent>
+          <Alert className="mb-6 bg-amber-50 dark:bg-amber-900/20 border-amber-300 dark:border-amber-800">
+            <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+            <AlertDescription className="text-amber-700 dark:text-amber-300">
+              <strong>Demo only.</strong> Results are sample data and say
+              nothing about your email. For a real check, use{" "}
+              <a
+                href="https://haveibeenpwned.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline font-medium"
+              >
+                Have I Been Pwned
+              </a>
+              .
+            </AlertDescription>
+          </Alert>
           {!hasChecked ? (
             <div className="space-y-6">
               <Alert className="bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800">
                 <Info className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                 <AlertDescription className="text-blue-700 dark:text-blue-300">
-                  We'll check if your email appears in known data breaches. Your
-                  email is not stored or shared.
+                  Your email stays in your browser. It is not looked up, stored
+                  or shared.
                 </AlertDescription>
               </Alert>
 
@@ -161,35 +173,21 @@ const BreachChecker: React.FC<BreachCheckerProps> = ({ initialEmail = "" }) => {
                   {isChecking ? (
                     <>
                       <div className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"></div>
-                      Checking...
+                      Loading sample...
                     </>
                   ) : (
                     <>
                       <Search className="mr-2 h-4 w-4" />
-                      Check for Breaches
+                      Show Sample Results
                     </>
                   )}
                 </Button>
               </form>
-
-              <div className="text-center text-sm text-gray-500 dark:text-gray-400">
-                <p>
-                  Powered by{" "}
-                  <a
-                    href="https://haveibeenpwned.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 hover:underline dark:text-blue-400"
-                  >
-                    Have I Been Pwned database
-                  </a>
-                </p>
-              </div>
             </div>
           ) : (
             <div className="space-y-6">
               <BreachResults
-                email={email}
+                email="user@example.com (sample)"
                 isLoading={isChecking}
                 breaches={breaches || []}
                 error={error}
@@ -202,7 +200,7 @@ const BreachChecker: React.FC<BreachCheckerProps> = ({ initialEmail = "" }) => {
                   onClick={resetCheck}
                   className="text-blue-600 border-blue-300 hover:bg-blue-50 dark:text-blue-400 dark:border-blue-700 dark:hover:bg-blue-900/20"
                 >
-                  Check Another Email
+                  Start Over
                 </Button>
               </div>
             </div>

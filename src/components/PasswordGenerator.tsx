@@ -11,6 +11,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
+import { secureRandomInt } from "@/lib/secureRandom";
 
 interface PasswordGeneratorProps {
   onPasswordGenerated?: (password: string) => void;
@@ -59,7 +60,7 @@ const PasswordGenerator = ({
     }
 
     for (let i = 0; i < passwordLength; i++) {
-      const randomIndex = Math.floor(Math.random() * charset.length);
+      const randomIndex = secureRandomInt(charset.length);
       newPassword += charset[randomIndex];
     }
 
